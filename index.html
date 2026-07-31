@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hora de abono · 2025–2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #232636;
+      --border: #2e3148;
+      --accent1: #6c63ff;
+      --accent2: #22d3ee;
+      --accent3: #f472b6;
+      --accent4: #34d399;
+      --danger: #f87171;
+      --warning: #fbbf24;
+      --text: #e8eaf6;
+      --muted: #7b82a8;
+      --radius: 16px;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 24px 60px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 40px; }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    header h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    header h1 span { color: var(--accent1); }
+    header p { margin-top: 10px; color: var(--muted); font-size: 14px; font-weight: 300; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 32px 0 16px;
+      padding-left: 4px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .kpi .value { font-size: 28px; font-weight: 700; line-height: 1.1; }
+    .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .kpi.success .value { color: var(--accent4); }
+    .kpi.warning .value { color: var(--warning); }
+    .kpi.danger .value { color: var(--danger); }
+    .kpi.info .value { color: var(--accent2); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 18px;
+    }
+    .card h2 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .chart-wrap { position: relative; height: 360px; }
+    .chart-wrap.short { height: 300px; }
+    .caption { margin-top: 10px; font-size: 12px; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:hover td { background: var(--surface2); }
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Asistencia</div>
+      <h1>Hora de <span>abono</span></h1>
+      <p>Registros diarios · 2025-01-06 a 2026-07-30 · 388 días</p>
+    </header>
+
+    <div class="section-label">Referencia 10:00</div>
+    <div class="kpi-grid">
+      <div class="kpi info"><div class="label">Promedio</div><div class="value">10:19</div></div>
+      <div class="kpi success"><div class="label">Antes de 10:00</div><div class="value">113</div><div class="sub">29.1%</div></div>
+      <div class="kpi warning"><div class="label">Después de 10:00</div><div class="value">272</div><div class="sub">70.1%</div></div>
+      <div class="kpi"><div class="label">Exactamente 10:00</div><div class="value">3</div></div>
+    </div>
+
+    <div class="section-label">Referencia 11:00</div>
+    <div class="kpi-grid">
+      <div class="kpi success"><div class="label">Antes de 11:00</div><div class="value">345</div><div class="sub">88.9%</div></div>
+      <div class="kpi warning"><div class="label">Después de 11:00</div><div class="value">42</div><div class="sub">10.8%</div></div>
+      <div class="kpi"><div class="label">Exactamente 11:00</div><div class="value">1</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Hora de abono por día</h2>
+      <div class="chart-wrap"><canvas id="dailyChart"></canvas></div>
+      <p class="caption">Línea roja = 10:00 · Línea ámbar = 11:00 · Más temprano: 2026-07-14 09:07 · Más tarde: 2025-12-11 15:16</p>
+    </div>
+
+    <div class="section-label">% mensual (días &lt; umbral ÷ días abonados)</div>
+    <div class="kpi-grid">
+      <div class="kpi info"><div class="label">Promedio mensual &lt;10:00</div><div class="value">29.0%</div><div class="sub">Mejor Nov 25 (60.0%) · Peor Ene 25 (0.0%)</div></div>
+      <div class="kpi info"><div class="label">Promedio mensual &lt;11:00</div><div class="value">89.0%</div><div class="sub">Mejor Jul 25 (100.0%) · Peor Dic 25 (61.9%)</div></div>
+    </div>
+
+    <div class="card">
+      <h2>% de días abonados antes de 10:00 y 11:00 por mes</h2>
+      <div class="chart-wrap short"><canvas id="monthlyChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h2>Detalle mensual</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Mes</th>
+            <th>Antes 10:00</th>
+            <th>% 10:00</th>
+            <th>Antes 11:00</th>
+            <th>% 11:00</th>
+            <th>Días</th>
+          </tr>
+        </thead>
+        <tbody id="monthTable"></tbody>
+      </table>
+    </div>
+
+    <footer>titocalder · hora de abono</footer>
+  </div>
+
+  <script>
+    const LABELS = ["2025-01-06 Lun", "2025-01-07 Mar", "2025-01-08 Mié", "2025-01-09 Jue", "2025-01-10 Vie", "2025-01-13 Lun", "2025-01-14 Mar", "2025-01-15 Mié", "2025-01-16 Jue", "2025-01-17 Vie", "2025-01-20 Lun", "2025-01-21 Mar", "2025-01-22 Mié", "2025-01-23 Jue", "2025-01-24 Vie", "2025-01-27 Lun", "2025-01-28 Mar", "2025-01-29 Mié", "2025-01-30 Jue", "2025-01-31 Vie", "2025-02-03 Lun", "2025-02-04 Mar", "2025-02-05 Mié", "2025-02-06 Jue", "2025-02-07 Vie", "2025-02-10 Lun", "2025-02-11 Mar", "2025-02-12 Mié", "2025-02-13 Jue", "2025-02-14 Vie", "2025-02-17 Lun", "2025-02-18 Mar", "2025-02-19 Mié", "2025-02-20 Jue", "2025-02-21 Vie", "2025-02-24 Lun", "2025-02-25 Mar", "2025-02-26 Mié", "2025-02-27 Jue", "2025-02-28 Vie", "2025-03-04 Mar", "2025-03-05 Mié", "2025-03-06 Jue", "2025-03-07 Vie", "2025-03-10 Lun", "2025-03-11 Mar", "2025-03-12 Mié", "2025-03-13 Jue", "2025-03-14 Vie", "2025-03-17 Lun", "2025-03-18 Mar", "2025-03-19 Mié", "2025-03-20 Jue", "2025-03-21 Vie", "2025-03-24 Lun", "2025-03-25 Mar", "2025-03-26 Mié", "2025-03-27 Jue", "2025-03-28 Vie", "2025-03-31 Lun", "2025-04-02 Mié", "2025-04-03 Jue", "2025-04-04 Vie", "2025-04-07 Lun", "2025-04-08 Mar", "2025-04-09 Mié", "2025-04-10 Jue", "2025-04-11 Vie", "2025-04-14 Lun", "2025-04-15 Mar", "2025-04-16 Mié", "2025-04-17 Jue", "2025-04-21 Lun", "2025-04-22 Mar", "2025-04-23 Mié", "2025-04-24 Jue", "2025-04-25 Vie", "2025-04-28 Lun", "2025-04-29 Mar", "2025-04-30 Mié", "2025-05-02 Vie", "2025-05-05 Lun", "2025-05-06 Mar", "2025-05-07 Mié", "2025-05-08 Jue", "2025-05-09 Vie", "2025-05-12 Lun", "2025-05-13 Mar", "2025-05-14 Mié", "2025-05-15 Jue", "2025-05-16 Vie", "2025-05-19 Lun", "2025-05-20 Mar", "2025-05-22 Jue", "2025-05-23 Vie", "2025-05-26 Lun", "2025-05-27 Mar", "2025-05-28 Mié", "2025-05-29 Jue", "2025-05-30 Vie", "2025-06-02 Lun", "2025-06-03 Mar", "2025-06-04 Mié", "2025-06-05 Jue", "2025-06-06 Vie", "2025-06-09 Lun", "2025-06-10 Mar", "2025-06-11 Mié", "2025-06-12 Jue", "2025-06-13 Vie", "2025-06-16 Lun", "2025-06-17 Mar", "2025-06-18 Mié", "2025-06-19 Jue", "2025-06-23 Lun", "2025-06-24 Mar", "2025-06-25 Mié", "2025-06-26 Jue", "2025-06-27 Vie", "2025-06-30 Lun", "2025-07-03 Jue", "2025-07-04 Vie", "2025-07-07 Lun", "2025-07-08 Mar", "2025-07-09 Mié", "2025-07-10 Jue", "2025-07-11 Vie", "2025-07-14 Lun", "2025-07-15 Mar", "2025-07-17 Jue", "2025-07-18 Vie", "2025-07-21 Lun", "2025-07-22 Mar", "2025-07-23 Mié", "2025-07-24 Jue", "2025-07-25 Vie", "2025-07-28 Lun", "2025-07-29 Mar", "2025-07-30 Mié", "2025-07-31 Jue", "2025-08-01 Vie", "2025-08-04 Lun", "2025-08-05 Mar", "2025-08-06 Mié", "2025-08-07 Jue", "2025-08-08 Vie", "2025-08-11 Lun", "2025-08-12 Mar", "2025-08-13 Mié", "2025-08-14 Jue", "2025-08-18 Lun", "2025-08-19 Mar", "2025-08-20 Mié", "2025-08-21 Jue", "2025-08-22 Vie", "2025-08-25 Lun", "2025-08-26 Mar", "2025-08-27 Mié", "2025-08-28 Jue", "2025-08-29 Vie", "2025-09-01 Lun", "2025-09-02 Mar", "2025-09-03 Mié", "2025-09-04 Jue", "2025-09-05 Vie", "2025-09-08 Lun", "2025-09-09 Mar", "2025-09-10 Mié", "2025-09-11 Jue", "2025-09-12 Vie", "2025-09-15 Lun", "2025-09-16 Mar", "2025-09-17 Mié", "2025-09-22 Lun", "2025-09-23 Mar", "2025-09-24 Mié", "2025-09-25 Jue", "2025-09-26 Vie", "2025-09-29 Lun", "2025-09-30 Mar", "2025-10-01 Mié", "2025-10-02 Jue", "2025-10-03 Vie", "2025-10-06 Lun", "2025-10-07 Mar", "2025-10-08 Mié", "2025-10-09 Jue", "2025-10-10 Vie", "2025-10-13 Lun", "2025-10-14 Mar", "2025-10-15 Mié", "2025-10-16 Jue", "2025-10-17 Vie", "2025-10-20 Lun", "2025-10-21 Mar", "2025-10-22 Mié", "2025-10-23 Jue", "2025-10-24 Vie", "2025-10-27 Lun", "2025-10-28 Mar", "2025-10-29 Mié", "2025-10-30 Jue", "2025-11-03 Lun", "2025-11-04 Mar", "2025-11-05 Mié", "2025-11-06 Jue", "2025-11-07 Vie", "2025-11-10 Lun", "2025-11-11 Mar", "2025-11-12 Mié", "2025-11-13 Jue", "2025-11-14 Vie", "2025-11-17 Lun", "2025-11-18 Mar", "2025-11-19 Mié", "2025-11-20 Jue", "2025-11-21 Vie", "2025-11-24 Lun", "2025-11-25 Mar", "2025-11-26 Mié", "2025-11-27 Jue", "2025-11-28 Vie", "2025-12-01 Lun", "2025-12-02 Mar", "2025-12-03 Mié", "2025-12-04 Jue", "2025-12-05 Vie", "2025-12-09 Mar", "2025-12-10 Mié", "2025-12-11 Jue", "2025-12-12 Vie", "2025-12-15 Lun", "2025-12-16 Mar", "2025-12-17 Mié", "2025-12-18 Jue", "2025-12-19 Vie", "2025-12-22 Lun", "2025-12-23 Mar", "2025-12-24 Mié", "2025-12-26 Vie", "2025-12-29 Lun", "2025-12-30 Mar", "2025-12-31 Mié", "2026-01-02 Vie", "2026-01-05 Lun", "2026-01-06 Mar", "2026-01-07 Mié", "2026-01-08 Jue", "2026-01-09 Vie", "2026-01-12 Lun", "2026-01-13 Mar", "2026-01-14 Mié", "2026-01-15 Jue", "2026-01-16 Vie", "2026-01-19 Lun", "2026-01-20 Mar", "2026-01-21 Mié", "2026-01-22 Jue", "2026-01-23 Vie", "2026-01-26 Lun", "2026-01-27 Mar", "2026-01-28 Mié", "2026-01-29 Jue", "2026-01-30 Vie", "2026-02-02 Lun", "2026-02-03 Mar", "2026-02-04 Mié", "2026-02-05 Jue", "2026-02-06 Vie", "2026-02-09 Lun", "2026-02-10 Mar", "2026-02-11 Mié", "2026-02-12 Jue", "2026-02-13 Vie", "2026-02-16 Lun", "2026-02-17 Mar", "2026-02-18 Mié", "2026-02-19 Jue", "2026-02-20 Vie", "2026-02-23 Lun", "2026-02-24 Mar", "2026-02-25 Mié", "2026-02-26 Jue", "2026-02-27 Vie", "2026-03-02 Lun", "2026-03-03 Mar", "2026-03-04 Mié", "2026-03-05 Jue", "2026-03-06 Vie", "2026-03-09 Lun", "2026-03-10 Mar", "2026-03-11 Mié", "2026-03-12 Jue", "2026-03-13 Vie", "2026-03-16 Lun", "2026-03-17 Mar", "2026-03-18 Mié", "2026-03-19 Jue", "2026-03-20 Vie", "2026-03-23 Lun", "2026-03-24 Mar", "2026-03-25 Mié", "2026-03-26 Jue", "2026-03-27 Vie", "2026-03-30 Lun", "2026-03-31 Mar", "2026-04-01 Mié", "2026-04-02 Jue", "2026-04-06 Lun", "2026-04-07 Mar", "2026-04-08 Mié", "2026-04-09 Jue", "2026-04-10 Vie", "2026-04-13 Lun", "2026-04-14 Mar", "2026-04-15 Mié", "2026-04-16 Jue", "2026-04-17 Vie", "2026-04-20 Lun", "2026-04-21 Mar", "2026-04-22 Mié", "2026-04-23 Jue", "2026-04-24 Vie", "2026-04-27 Lun", "2026-04-28 Mar", "2026-04-29 Mié", "2026-04-30 Jue", "2026-05-04 Lun", "2026-05-05 Mar", "2026-05-06 Mié", "2026-05-07 Jue", "2026-05-08 Vie", "2026-05-11 Lun", "2026-05-12 Mar", "2026-05-13 Mié", "2026-05-14 Jue", "2026-05-15 Vie", "2026-05-18 Lun", "2026-05-19 Mar", "2026-05-20 Mié", "2026-05-22 Vie", "2026-05-25 Lun", "2026-05-26 Mar", "2026-05-27 Mié", "2026-05-28 Jue", "2026-05-29 Vie", "2026-06-01 Lun", "2026-06-02 Mar", "2026-06-03 Mié", "2026-06-04 Jue", "2026-06-05 Vie", "2026-06-08 Lun", "2026-06-09 Mar", "2026-06-10 Mié", "2026-06-11 Jue", "2026-06-12 Vie", "2026-06-15 Lun", "2026-06-16 Mar", "2026-06-17 Mié", "2026-06-18 Jue", "2026-06-19 Vie", "2026-06-22 Lun", "2026-06-23 Mar", "2026-06-24 Mié", "2026-06-25 Jue", "2026-06-26 Vie", "2026-06-30 Mar", "2026-07-01 Mié", "2026-07-02 Jue", "2026-07-03 Vie", "2026-07-06 Lun", "2026-07-07 Mar", "2026-07-08 Mié", "2026-07-09 Jue", "2026-07-10 Vie", "2026-07-13 Lun", "2026-07-14 Mar", "2026-07-15 Mié", "2026-07-17 Vie", "2026-07-20 Lun", "2026-07-21 Mar", "2026-07-22 Mié", "2026-07-23 Jue", "2026-07-24 Vie", "2026-07-27 Lun", "2026-07-28 Mar", "2026-07-29 Mié", "2026-07-30 Jue"];
+    const HOURS = [10.95, 10.12, 10.33, 10.22, 10.2, 11.05, 10.08, 11.73, 10.32, 10.23, 11.22, 10.43, 10.37, 10.25, 10.58, 11.8, 10.23, 10.72, 10.57, 10.72, 10.72, 10.53, 10.13, 10.2, 10.8, 11.17, 10.95, 10.73, 11.17, 10.53, 12.2, 10.8, 10.55, 10.13, 10.25, 11.7, 10.28, 10.15, 10.3, 10.85, 10.18, 10.77, 10.4, 10.67, 11.63, 10.22, 10.1, 10.52, 10.28, 12.75, 10.18, 10.3, 10.32, 10.4, 10.68, 10.1, 10.1, 10.27, 10.3, 10.97, 10.37, 10.18, 10.38, 10.73, 10.23, 10.25, 10.27, 10.58, 10.9, 10.12, 9.82, 10.0, 11.07, 10.07, 9.92, 9.98, 10.08, 10.38, 10.0, 9.88, 10.72, 11.08, 9.95, 10.07, 9.98, 10.03, 10.72, 9.95, 10.03, 9.88, 10.07, 10.43, 9.97, 10.58, 10.18, 11.25, 10.25, 10.03, 9.98, 10.05, 11.37, 9.77, 9.82, 9.85, 10.32, 10.75, 10.28, 10.15, 10.15, 10.48, 10.77, 10.12, 10.2, 10.23, 11.53, 10.18, 10.22, 10.35, 10.93, 11.98, 10.1, 10.23, 10.78, 10.77, 10.1, 10.52, 10.52, 10.75, 10.2, 10.5, 9.98, 10.75, 10.07, 10.47, 10.45, 10.32, 10.07, 10.22, 10.08, 10.32, 10.13, 10.22, 9.87, 10.33, 10.43, 9.93, 10.9, 10.45, 10.23, 10.12, 11.5, 10.18, 10.4, 10.63, 10.33, 10.43, 9.97, 9.83, 9.95, 10.37, 10.68, 10.4, 10.12, 10.15, 10.5, 11.1, 10.22, 9.95, 10.1, 10.35, 10.73, 10.32, 10.57, 12.73, 10.28, 10.37, 10.22, 10.73, 11.4, 10.03, 10.35, 10.1, 11.0, 10.98, 9.88, 9.85, 10.2, 9.82, 10.83, 10.17, 10.25, 9.43, 10.02, 10.43, 9.77, 10.35, 10.13, 11.4, 9.8, 10.47, 9.45, 9.2, 11.6, 9.55, 9.63, 9.45, 9.52, 10.28, 9.13, 9.5, 10.12, 10.17, 10.07, 9.62, 9.27, 10.6, 9.62, 10.95, 11.5, 9.8, 9.52, 9.62, 10.47, 10.03, 9.58, 9.77, 10.5, 11.4, 9.57, 15.27, 9.9, 11.1, 9.52, 9.43, 9.93, 11.47, 12.15, 10.3, 10.7, 11.15, 11.8, 9.98, 13.9, 12.05, 10.38, 10.97, 9.4, 9.67, 9.97, 10.73, 9.33, 10.05, 10.22, 10.58, 9.83, 9.93, 9.97, 9.45, 9.9, 10.28, 9.5, 9.73, 9.5, 10.07, 11.2, 10.38, 11.05, 9.9, 10.72, 10.57, 9.68, 9.42, 9.5, 10.13, 10.92, 9.7, 9.52, 10.32, 9.6, 9.57, 9.58, 9.52, 9.85, 9.52, 10.47, 10.18, 9.9, 9.78, 10.45, 10.52, 10.47, 9.43, 9.72, 11.17, 10.65, 10.08, 9.65, 9.72, 11.37, 10.98, 10.65, 10.37, 11.03, 10.95, 10.5, 10.43, 10.65, 9.6, 10.52, 9.35, 9.48, 10.08, 10.5, 10.35, 10.32, 9.72, 9.52, 10.02, 10.4, 9.77, 10.52, 9.62, 11.73, 12.28, 9.87, 9.93, 9.92, 10.9, 9.73, 9.45, 9.4, 10.02, 10.73, 9.75, 9.48, 9.93, 9.83, 10.83, 10.0, 10.48, 9.63, 10.68, 9.57, 10.15, 9.35, 10.62, 11.23, 10.13, 10.7, 10.33, 10.1, 11.37, 10.73, 10.9, 10.63, 10.72, 10.12, 9.35, 9.2, 9.82, 10.22, 10.75, 10.08, 11.28, 10.25, 10.22, 10.87, 9.65, 9.67, 10.42, 10.88, 10.63, 10.13, 9.82, 10.07, 10.48, 9.12, 9.48, 10.32, 10.5, 9.67, 9.52, 9.62, 9.6, 10.38, 9.27, 9.37, 9.58];
+    const MONTH_LABELS = ["Ene 25", "Feb 25", "Mar 25", "Abr 25", "May 25", "Jun 25", "Jul 25", "Ago 25", "Sep 25", "Oct 25", "Nov 25", "Dic 25", "Ene 26", "Feb 26", "Mar 26", "Abr 26", "May 26", "Jun 26", "Jul 26"];
+    const PCT10 = [0.0, 0.0, 0.0, 20.0, 30.0, 15.0, 5.0, 25.0, 5.0, 36.4, 60.0, 38.1, 57.1, 60.0, 27.3, 47.6, 52.6, 14.3, 57.1];
+    const PCT11 = [80.0, 80.0, 90.0, 95.0, 90.0, 85.0, 100.0, 95.0, 85.0, 90.9, 90.0, 61.9, 95.2, 90.0, 86.4, 90.5, 100.0, 85.7, 100.0];
+    const BEFORE10 = [0, 0, 0, 4, 6, 3, 1, 5, 1, 8, 12, 8, 12, 12, 6, 10, 10, 3, 12];
+    const BEFORE11 = [16, 16, 18, 19, 18, 17, 20, 19, 17, 20, 18, 13, 20, 18, 19, 19, 19, 18, 21];
+    const TOTALS = [20, 20, 20, 20, 20, 20, 20, 20, 20, 22, 20, 21, 21, 20, 22, 21, 19, 21, 21];
+
+    const tbody = document.getElementById("monthTable");
+    MONTH_LABELS.forEach((label, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${label}</td><td>${BEFORE10[i]}</td><td>${PCT10[i]}%</td><td>${BEFORE11[i]}</td><td>${PCT11[i]}%</td><td>${TOTALS[i]}</td>`;
+      tbody.appendChild(tr);
+    });
+
+    const gridColor = "#2e3148";
+    const tickColor = "#7b82a8";
+
+    new Chart(document.getElementById("dailyChart"), {
+      type: "line",
+      data: {
+        labels: LABELS,
+        datasets: [{
+          label: "Hora de abono",
+          data: HOURS,
+          borderColor: "#22d3ee",
+          backgroundColor: "rgba(34, 211, 238, 0.12)",
+          borderWidth: 1.5,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          tension: 0.15,
+          fill: true,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const h = ctx.parsed.y;
+                const hh = Math.floor(h);
+                const mm = Math.round((h - hh) * 60);
+                return `Abono: ${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}`;
+              },
+            },
+          },
+          annotation: {
+            annotations: {
+              line10: {
+                type: "line",
+                yMin: 10, yMax: 10,
+                borderColor: "#f87171",
+                borderWidth: 2,
+                borderDash: [6, 4],
+                label: { display: true, content: "10:00", position: "end", backgroundColor: "#f87171", color: "#111" },
+              },
+              line11: {
+                type: "line",
+                yMin: 11, yMax: 11,
+                borderColor: "#fbbf24",
+                borderWidth: 2,
+                borderDash: [6, 4],
+                label: { display: true, content: "11:00", position: "end", backgroundColor: "#fbbf24", color: "#111" },
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            ticks: {
+              color: tickColor,
+              maxTicksLimit: 12,
+              maxRotation: 0,
+              callback: function(val, idx) {
+                const label = this.getLabelForValue(val);
+                // show ~monthly
+                if (idx === 0 || idx === LABELS.length - 1 || label.includes("-01 ") || label.includes("-15 ")) return label.slice(0, 7);
+                return "";
+              },
+            },
+            grid: { color: gridColor },
+          },
+          y: {
+            min: 9,
+            max: 15.5,
+            ticks: {
+              color: tickColor,
+              callback: (v) => {
+                const hh = Math.floor(v);
+                const mm = Math.round((v - hh) * 60);
+                return `${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}`;
+              },
+            },
+            grid: { color: gridColor },
+            title: { display: true, text: "Hora", color: tickColor },
+          },
+        },
+      },
+    });
+
+    new Chart(document.getElementById("monthlyChart"), {
+      type: "bar",
+      data: {
+        labels: MONTH_LABELS,
+        datasets: [
+          {
+            label: "% antes de 10:00",
+            data: PCT10,
+            backgroundColor: "rgba(248, 113, 113, 0.75)",
+            borderRadius: 6,
+          },
+          {
+            label: "% antes de 11:00",
+            data: PCT11,
+            backgroundColor: "rgba(251, 191, 36, 0.75)",
+            borderRadius: 6,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: tickColor } },
+          annotation: {
+            annotations: {
+              fifty: {
+                type: "line",
+                yMin: 50, yMax: 50,
+                borderColor: "#7b82a8",
+                borderWidth: 1.5,
+                borderDash: [4, 4],
+                label: { display: true, content: "50%", position: "end", backgroundColor: "#7b82a8", color: "#fff" },
+              },
+            },
+          },
+        },
+        scales: {
+          x: { ticks: { color: tickColor, maxRotation: 45 }, grid: { display: false } },
+          y: {
+            min: 0, max: 100,
+            ticks: { color: tickColor, callback: (v) => v + "%" },
+            grid: { color: gridColor },
+          },
+        },
+      },
+    });
+  </script>
+</body>
+</html>
